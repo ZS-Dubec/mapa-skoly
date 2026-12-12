@@ -1,0 +1,73 @@
+{
+  "vchod": {
+    "title": "Test 1 – Hlavní vchod",
+    "floor": 0,
+    "panorama": "assets/photos/test_vchod.jpg",
+    "mapCoords": {
+      "x": 20,
+      "y": 50
+    },
+    "neighbors": [
+      "chodba"
+    ],
+    "hotSpots": [
+      {
+        "pitch": -7.8,
+        "yaw": 0,
+        "type": "scene",
+        "text": "Hlavní chodba",
+        "sceneId": "chodba"
+      }
+    ]
+  },
+  "chodba": {
+    "title": "Test 2 – Hlavní chodba",
+    "floor": 0,
+    "panorama": "assets/photos/test_chodba.jpg",
+    "mapCoords": {
+      "x": 60,
+      "y": 50
+    },
+    "neighbors": [
+      "vchod",
+      "ucebna"
+    ],
+    "hotSpots": [
+      {
+        "pitch": -6.3,
+        "yaw": 0,
+        "type": "scene",
+        "text": "Zpět ke vchodu",
+        "sceneId": "vchod"
+      },
+      {
+        "pitch": -13.4,
+        "yaw": 120,
+        "type": "scene",
+        "text": "Učebna",
+        "sceneId": "ucebna"
+      }
+    ]
+  },
+  "ucebna": {
+    "title": "Test 3 – Učebna (bez fotky)",
+    "floor": 0,
+    "panorama": "assets/photos/ucebna.jpg",
+    "mapCoords": {
+      "x": 60,
+      "y": 20
+    },
+    "neighbors": [
+      "chodba"
+    ],
+    "hotSpots": [
+      {
+        "pitch": 0,
+        "yaw": 0,
+        "type": "scene",
+        "text": "Zpět na chodbu",
+        "sceneId": "chodba"
+      }
+    ]
+  }
+}

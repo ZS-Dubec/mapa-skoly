@@ -1,0 +1,6 @@
+{
+  "name": "mapa-skoly",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node tools/check-data.mjs" }
+}
