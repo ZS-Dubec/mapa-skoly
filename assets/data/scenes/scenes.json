@@ -34,9 +34,9 @@
   "chodba_inf": {
     "title": "Test 3 – Hlavní chodba k IT učebně",
     "floor": 0,
-    "panorama": "https://pannellum.org/images/bma-1.jpg",
-    "mapCoords": { "x": 60, "y": 50 },
-    "neighbors": ["vchod"],
+    "panorama": "assets/photos/R0011379.JPG",
+    "mapCoords": { "x": 100, "y": 50 },
+    "neighbors": ["chodba"],
     "hotSpots": [
       {
         "pitch": 0,
