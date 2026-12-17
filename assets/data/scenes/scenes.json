@@ -35,7 +35,7 @@
     "title": "Test 3 – Hlavní chodba k IT učebně",
     "floor": 0,
     "panorama": "assets/photos/chodba.jpg",
-    "mapCoords": { "x": 100, "y": 50 },
+    "mapCoords": { "x": 85, "y": 60 },
     "neighbors": ["chodba"],
     "hotSpots": [
       {
