@@ -20,7 +20,7 @@
     "floor": 0,
     "panorama": "https://pannellum.org/images/bma-1.jpg",
     "mapCoords": { "x": 60, "y": 50 },
-    "neighbors": ["vchod", "chodba_inf"],
+    "neighbors": ["vchod"],
     "hotSpots": [
       {
         "pitch": 0,
