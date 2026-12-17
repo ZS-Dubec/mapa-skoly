@@ -30,5 +30,21 @@
         "sceneId": "vchod"
       }
     ]
+  },
+  "chodba_inf": {
+    "title": "Test 3 – Hlavní chodba k IT učebně",
+    "floor": 0,
+    "panorama": "https://pannellum.org/images/bma-1.jpg",
+    "mapCoords": { "x": 60, "y": 50 },
+    "neighbors": ["vchod"],
+    "hotSpots": [
+      {
+        "pitch": 0,
+        "yaw": 0,
+        "type": "scene",
+        "text": "Zpět ke vchodu",
+        "sceneId": "vchod"
+      }
+    ]
   }
 }
