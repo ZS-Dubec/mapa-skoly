@@ -99,6 +99,7 @@ async function initApp() {
   function showRoute(startId, targetId) {
     const path = findShortestPath(scenes, startId, targetId);
     map2d.setRoute(path);
+    viewer.setRoute(path);
     navigation.displayRoute(startId, targetId, path);
   }
 
@@ -111,6 +112,7 @@ async function initApp() {
       showRoute(startId, targetId);
     } else {
       map2d.setRoute([]);
+      viewer.setRoute([]);
       navigation.hideRoute();
     }
   }
@@ -156,6 +158,7 @@ async function initApp() {
     onClearRoute: () => {
       router.setRouteParams(null, null);
       map2d.setRoute([]);
+      viewer.setRoute([]);
     },
     onGoToScene: goToScene,
     getShareUrl: () => router.getShareableUrl()
