@@ -12,11 +12,13 @@
     ],
     "hotSpots": [
       {
-        "pitch": -7.8,
+        "pitch": -22,
         "yaw": 0,
         "type": "scene",
         "text": "Hlavní chodba",
-        "sceneId": "chodba"
+        "sceneId": "chodba",
+        "size": 56,
+        "rotation": 0
       }
     ]
   },
@@ -34,18 +36,29 @@
     ],
     "hotSpots": [
       {
-        "pitch": -6.3,
+        "pitch": -22,
         "yaw": 0,
         "type": "scene",
         "text": "Zpět ke vchodu",
-        "sceneId": "vchod"
+        "sceneId": "vchod",
+        "size": 56,
+        "rotation": 0
       },
       {
-        "pitch": -13.4,
+        "pitch": -22,
         "yaw": 120,
         "type": "scene",
         "text": "Učebna",
-        "sceneId": "ucebna"
+        "sceneId": "ucebna",
+        "size": 56,
+        "rotation": 0
+      }
+    ],
+    "labels": [
+      {
+        "pitch": 8,
+        "yaw": 120,
+        "text": "Učebna (ukázka)"
       }
     ]
   },
@@ -62,11 +75,13 @@
     ],
     "hotSpots": [
       {
-        "pitch": 0,
+        "pitch": -22,
         "yaw": 0,
         "type": "scene",
         "text": "Zpět na chodbu",
-        "sceneId": "chodba"
+        "sceneId": "chodba",
+        "size": 56,
+        "rotation": 0
       }
     ]
   }
