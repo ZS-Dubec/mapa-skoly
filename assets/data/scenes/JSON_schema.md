@@ -41,3 +41,14 @@
 | **`mapCoords`** | `Object` | **Ano** | Souřadnice `x` a `y` v procentech ($0–100\%$) pro umístění bodu na 2D mapě. |
 | **`neighbors`** | `Array[String]` | **Ano** | Seznam klíčů sousedních místností. Vstupní data pro BFS algoritmus vyhledávání trasy. |
 | **`hotSpots`** | `Array[Object]` | Ne | Pole šipek pro Pannellum.js. Obsahuje úhly (`pitch`, `yaw`), popisek a cílovou místnost (`sceneId`). |
+
+## Volitelná pole (nepovinná)
+
+| Pole | Význam |
+| :--- | :--- |
+| `panoramaMobile` | Menší verze fotky (např. 2048 px) pro telefony a úsporný režim dat. Vyrobí ji `tools/optimize-photos.py` |
+| `view` | Výchozí pohled po načtení: `{ "yaw": 0, "pitch": 0, "hfov": 100 }` |
+| `northOffset` | Natočení fotky vůči severu ve stupních (pro Pannellum) |
+| `hotSpots[].targetYaw` | Kam se dívat po průchodu šipkou. Bez něj se dívá „dál po cestě“ (opačně než zpětná šipka v cílové místnosti) |
+
+Tip: souřadnice šipky zjistíte v debug módu (`?debug=1` nebo `Ctrl + Shift + D`): klik do panoramatu zkopíruje hotový záznam `{ "pitch", "yaw", ... }`.

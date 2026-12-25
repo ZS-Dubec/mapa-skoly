@@ -1,4 +1,6 @@
 
+import { floorLabel } from '../core/format.js';
+
 /**
  * Ovládání 2D půdorysu (blok Mapa): patra, body místností, SVG trasa a zvětšení okna.
  */
@@ -9,6 +11,8 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
   const routeSvgEl = document.getElementById('mapRouteSvg');
   const pinsEl = document.getElementById('mapPins');
   const expandBtn = document.getElementById('btnToggleMapExpand');
+  const viewportEl = document.getElementById('mapViewport');
+  const stageEl = document.getElementById('mapStage');
 
   let activeSceneId = initialSceneId;
   let viewedFloor = scenes[initialSceneId]?.floor ?? 0;
@@ -17,11 +21,7 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
   // Zjištění všech dostupných pater ze scenes.json (seřazeno od nejnižšího)
   const floors = [...new Set(Object.values(scenes).map((s) => s.floor ?? 0))].sort((a, b) => a - b);
 
-  function getFloorShortLabel(floor) {
-    if (floor === 0) return 'Přízemí';
-    if (floor < 0) return `${floor}. PP`;
-    return `${floor}. patro`;
-  }
+  const getFloorShortLabel = (floor) => floorLabel(floor);
 
   function getFloorImagePath(floor) {
     return `assets/map/floor_${floor}.png`;
@@ -35,6 +35,26 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
     });
   }
 
+  // Okno mapy má stejný poměr stran jako obrázek půdorysu, jinak by body (v %) ujížděly od půdorysu.
+  function fitStage() {
+    if (!viewportEl || !stageEl || !floorImgEl) return;
+    const cs = getComputedStyle(viewportEl);
+    const w = viewportEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = viewportEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (w <= 0 || h <= 0) return; // skrytý panel (mobil)
+    const ratio = floorImgEl.naturalWidth && floorImgEl.naturalHeight ? floorImgEl.naturalWidth / floorImgEl.naturalHeight : 1.6;
+    let sw = w;
+    let sh = w / ratio;
+    if (sh > h) {
+      sh = h;
+      sw = h * ratio;
+    }
+    stageEl.style.width = `${Math.floor(sw)}px`;
+    stageEl.style.height = `${Math.floor(sh)}px`;
+  }
+  floorImgEl?.addEventListener('load', fitStage);
+  if (viewportEl && typeof ResizeObserver !== 'undefined') new ResizeObserver(fitStage).observe(viewportEl);
+
   function renderFloorTabs() {
     if (!floorTabsEl) return;
     floorTabsEl.innerHTML = '';
@@ -43,6 +63,8 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `floor-tab ${floor === viewedFloor ? 'active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(floor === viewedFloor));
       btn.textContent = getFloorShortLabel(floor);
       btn.addEventListener('click', () => {
         setViewedFloor(floor);
@@ -104,7 +126,11 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
       if (routeSet.has(id)) pin.classList.add('on-route');
       if (id === startId) pin.classList.add('route-start');
       if (id === endId) pin.classList.add('route-end');
-      if (id === activeSceneId) pin.classList.add('active');
+      if (id === activeSceneId) {
+        pin.classList.add('active');
+        pin.setAttribute('aria-current', 'true');
+      }
+      if (scene.hasPhoto === false) pin.classList.add('no-photo');
 
       pin.addEventListener('click', () => {
         if (typeof onSelectScene === 'function') {
@@ -158,6 +184,7 @@ export function createMap2D({ scenes, initialSceneId, onSelectScene }) {
   return {
     setActiveScene,
     setRoute,
-    setViewedFloor
+    setViewedFloor,
+    refresh: renderPins
   };
 }

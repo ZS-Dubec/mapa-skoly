@@ -2,15 +2,20 @@
   "vchod": {
     "title": "Test 1 – Hlavní vchod",
     "floor": 0,
-    "panorama": "https://pannellum.org/images/alma.jpg",
-    "mapCoords": { "x": 20, "y": 50 },
-    "neighbors": ["chodba"],
+    "panorama": "assets/photos/test_vchod.jpg",
+    "mapCoords": {
+      "x": 20,
+      "y": 50
+    },
+    "neighbors": [
+      "chodba"
+    ],
     "hotSpots": [
       {
-        "pitch": 0,
+        "pitch": -7.8,
         "yaw": 0,
         "type": "scene",
-        "text": "Přejít na chodbu",
+        "text": "Hlavní chodba",
         "sceneId": "chodba"
       }
     ]
@@ -18,31 +23,49 @@
   "chodba": {
     "title": "Test 2 – Hlavní chodba",
     "floor": 0,
-    "panorama": "https://pannellum.org/images/bma-1.jpg",
-    "mapCoords": { "x": 60, "y": 50 },
-    "neighbors": ["vchod"],
+    "panorama": "assets/photos/test_chodba.jpg",
+    "mapCoords": {
+      "x": 60,
+      "y": 50
+    },
+    "neighbors": [
+      "vchod",
+      "ucebna"
+    ],
     "hotSpots": [
       {
-        "pitch": 0,
+        "pitch": -6.3,
         "yaw": 0,
         "type": "scene",
         "text": "Zpět ke vchodu",
         "sceneId": "vchod"
+      },
+      {
+        "pitch": -13.4,
+        "yaw": 120,
+        "type": "scene",
+        "text": "Učebna",
+        "sceneId": "ucebna"
       }
     ]
   },
-  "chodba_inf": {
-    "title": "Test 3 – Hlavní chodba k IT učebně",
+  "ucebna": {
+    "title": "Test 3 – Učebna (bez fotky)",
     "floor": 0,
-    "panorama": "assets/photos/chodba.jpg",
-    "mapCoords": { "x": 85, "y": 60 },
-    "neighbors": ["chodba"],
+    "panorama": "assets/photos/ucebna.jpg",
+    "mapCoords": {
+      "x": 60,
+      "y": 20
+    },
+    "neighbors": [
+      "chodba"
+    ],
     "hotSpots": [
       {
         "pitch": 0,
         "yaw": 0,
         "type": "scene",
-        "text": "Zpět ke vchodu",
+        "text": "Zpět na chodbu",
         "sceneId": "chodba"
       }
     ]

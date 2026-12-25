@@ -1,1 +1,30 @@
-
+{
+  "defaultScene": "pred_skolou",
+  "quickLinks": [
+    {
+      "id": "pred_skolou",
+      "label": "Před školou"
+    },
+    {
+      "id": "chodba_vstup",
+      "label": "Hlavní vchod"
+    },
+    {
+      "id": "jidelna",
+      "label": "Školní jídelna"
+    },
+    {
+      "id": "telocvicna",
+      "label": "Tělocvična"
+    }
+  ],
+  "camera": {
+    "hfov": 100,
+    "minHfov": 50,
+    "maxHfov": 120
+  },
+  "preload": {
+    "neighbors": true,
+    "maxNeighbors": 3
+  }
+}
