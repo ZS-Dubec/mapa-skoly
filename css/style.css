@@ -732,3 +732,46 @@ body {
   .autocomplete-wrap input { background: #0f172a; color: var(--text-main); }
   .route-step.is-current .route-step-btn { background: #1e3a8a; color: #fff; }
 }
+
+/* ================= Oprava rozložení na mobilu ================= */
+@media (max-width: 768px) {
+  /* Hlavička se vejde na jeden řádek */
+  .header-inner { padding: 0 12px; gap: 8px; }
+  .brand, .header-links a { white-space: nowrap; }
+  .brand span { display: none; }
+  .header-links { gap: 12px; }
+
+  /* Mapa/Navigace patří k prohlídce, při rolování už nepřekrývají text pod ní */
+  .mobile-controls,
+  .panel-map,
+  .panel-nav { position: absolute; }
+  .mobile-controls { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Otevřené panely mají pevnou výšku a obsah se posouvá uvnitř */
+  .panel-map,
+  .panel-nav { height: 62dvh; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .panel-nav { overflow-y: auto; }
+  .panel-nav > * { flex-shrink: 0; }
+
+  /* Ikony ve sloupci vpravo, název místnosti má vlevo víc místa */
+  .view-overlay-top { gap: 8px; }
+  .room-badge { min-width: 0; }
+  .view-actions { flex-direction: column; margin-left: auto; }
+
+  /* Sousední místnosti přes celou šířku nad tlačítky */
+  .neighbor-bar {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    transform: none;
+    border-radius: 14px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .neighbor-label { flex: none; }
+  .neighbor-list { min-width: 0; }
+
+  /* Nápověda o tažení byla schovaná za tlačítky */
+  .view-hint { bottom: 140px; width: max-content; max-width: calc(100% - 24px); }
+
+  .toast { bottom: 84px; width: max-content; max-width: calc(100% - 24px); }
+}
