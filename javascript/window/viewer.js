@@ -69,9 +69,25 @@ export function createViewer({
 
   // ---------- Šipky v panoramatu ----------
   // Šipka je tlačítko: jde na ni kliknout, dotknout se jí i vybrat klávesnicí (Tab + Enter).
+  // Trasa z navigace: šipka k dalšímu kroku se obarví červeně a položí na podlahu.
+  let route = [];
+  function markArrow(div) {
+    const i = route.indexOf(div.dataset.from);
+    div.classList.toggle('is-route', i > -1 && route[i + 1] === div.dataset.to);
+  }
+  function setRoute(path) {
+    route = path || [];
+    document.querySelectorAll('#panorama .hs-arrow').forEach(markArrow);
+  }
+
   function createArrowTooltip(div, args) {
     const label = args?.label || '';
 
+    div.dataset.from = args.from;
+    div.dataset.to = args.to;
+    div.style.setProperty('--size', `${args.size || 48}px`);
+    div.style.setProperty('--rot', `${args.rotation || 0}deg`);
+    markArrow(div);
     div.setAttribute('role', 'button');
     div.setAttribute('tabindex', '0');
     div.setAttribute('aria-label', label ? `Přejít: ${label}` : 'Přejít do sousední místnosti');
@@ -97,7 +113,17 @@ export function createViewer({
   function buildHotSpots(sceneId, data) {
     if (data.hasPhoto === false) return []; // bez fotky není kde šipky ukázat, místo nich jsou tlačítka v placeholderu
 
-    return (data.hotSpots || [])
+    // Textové štítky (názvy učeben apod.) z pole "labels".
+    const labels = (data.labels || []).map((label) => ({
+      pitch: label.pitch,
+      yaw: label.yaw,
+      type: 'info',
+      cssClass: 'hs-text',
+      createTooltipFunc: (div, text) => { div.textContent = text; },
+      createTooltipArgs: label.text
+    }));
+
+    const arrows = (data.hotSpots || [])
       .filter((spot) => scenes[spot.sceneId])
       .map((spot) => {
         const label = spot.text || scenes[spot.sceneId].title || spot.sceneId;
@@ -112,10 +138,12 @@ export function createViewer({
           sceneId: spot.sceneId,
           cssClass: 'hs-arrow',
           createTooltipFunc: createArrowTooltip,
-          createTooltipArgs: { label },
+          createTooltipArgs: { label, from: sceneId, to: spot.sceneId, size: spot.size, rotation: spot.rotation },
           ...(targetYaw !== null && targetYaw !== undefined ? { targetYaw } : {})
         };
       });
+
+    return [...arrows, ...labels];
   }
 
   // Převod formátu ze scenes.json na konfiguraci Pannellum
@@ -423,6 +451,7 @@ export function createViewer({
 
   return {
     loadScene,
+    setRoute,
     getCurrentSceneId: () => currentSceneId,
     getYaw: () => viewer.getYaw(),
     getView: () => ({ yaw: viewer.getYaw(), pitch: viewer.getPitch() }),
