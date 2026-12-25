@@ -775,3 +775,16 @@ body {
 
   .toast { bottom: 84px; width: max-content; max-width: calc(100% - 24px); }
 }
+
+/* ================= Velikost a otočení šipek, červená šipka trasy ================= */
+.pnlm-container .hs-arrow { width: var(--size, 48px); height: var(--size, 48px); }
+.pnlm-container .hs-arrow-icon,
+.pnlm-container .hs-arrow:hover .hs-arrow-icon { transform: rotate(var(--rot, 0deg)); }
+.pnlm-container .hs-arrow-icon svg { width: 55%; height: 55%; }
+.pnlm-container .hs-arrow.is-route { background: none; border: 0; animation: none; }
+.pnlm-container .hs-arrow.is-route .hs-arrow-icon { transform: perspective(160px) rotateX(58deg) rotate(var(--rot, 0deg)) scale(1.5); }
+.pnlm-container .hs-arrow.is-route svg { width: 100%; height: 100%; fill: #dc2626; stroke: #fff; stroke-width: 1.2; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6)); }
+@media (max-width: 768px) { .header-links a[href="#rychly-vyber"] { display: none; } }
+
+/* Textové štítky v panoramatu */
+.pnlm-container .hs-text { padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.94); color: #0f172a; border: 2px solid #2563eb; font: 700 14px/1.3 system-ui, sans-serif; text-align: center; white-space: pre; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); pointer-events: none; }
